@@ -85,7 +85,7 @@ build-sim:
 run-sim: build-sim
     xcrun simctl boot "iPhone 16" 2>/dev/null || true
     xcrun simctl install booted "{{ ios_sim_app }}"
-    xcrun simctl launch booted com.dou.clicker-ios
+    xcrun simctl launch booted tech.edrf.deck
 
 # Build and run Mac app
 run-mac: build-mac
@@ -123,7 +123,7 @@ install-ios: build-ios
 
 # Build, install, and launch iOS app on device
 run-ios: install-ios
-    xcrun devicectl device process launch --device {{ env("DEVICECTL_ID", "") }} com.dou.clicker-ios
+    xcrun devicectl device process launch --device {{ env("DEVICECTL_ID", "") }} tech.edrf.deck
 
 # Build and deploy iPhone + Watch apps to physical devices
 deploy: build-ios
@@ -140,7 +140,7 @@ uninstall-ios:
         exit 1; \
     fi
     @echo "🗑️  Uninstalling Deck from device..."
-    xcrun devicectl device uninstall app --device {{ env("DEVICECTL_ID", "") }} com.dou.clicker-ios || echo "App not installed or already removed"
+    xcrun devicectl device uninstall app --device {{ env("DEVICECTL_ID", "") }} tech.edrf.deck || echo "App not installed or already removed"
     @echo "✅ App and all data removed"
 
 # Complete clean reinstall: uninstall, clean build, install fresh
@@ -155,7 +155,7 @@ screenshot:
         build
     xcrun simctl boot "iPhone 16" 2>/dev/null || true
     xcrun simctl install booted "{{ ios_sim_app }}"
-    xcrun simctl launch booted com.dou.clicker-ios
+    xcrun simctl launch booted tech.edrf.deck
 
 # Clean build artifacts
 clean:

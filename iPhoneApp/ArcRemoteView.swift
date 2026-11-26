@@ -1,4 +1,5 @@
 import SwiftUI
+import VolumeButtonHandler
 
 // MARK: - Handedness
 enum Handedness: String, CaseIterable, Identifiable {
@@ -149,10 +150,14 @@ struct ArcRemoteView: View {
 
     /// When on, the Next button left-clicks instead of sending the right arrow key
     static let nextClicksKey = "nextButtonClicks"
+    static let volumeButtonsKey = "volumeButtonsControlSlides"
 
     @AppStorage(Handedness.storageKey) private var hand: Handedness = .right
     @AppStorage(ArcRemoteView.nextClicksKey) private var nextClicks = false
+    @AppStorage(ArcRemoteView.volumeButtonsKey) private var volumeButtonsControlSlides = false
     @StateObject private var pointer = PointerController()
+    @State private var volumeButtonHandler: VolumeButtonHandler?
+    @State private var isProximityCovered = false
     @State private var showDisconnectConfirm = false
     @State private var showSettings = false
     @State private var pickingMinutes: Int?
@@ -225,6 +230,15 @@ struct ArcRemoteView: View {
                 }
             }
         }
+        .overlay {
+            if volumeButtonsControlSlides && isProximityCovered {
+                Color.black
+                    .contentShape(Rectangle())
+                    .ignoresSafeArea()
+                    .onTapGesture { }
+                    .accessibilityHidden(true)
+            }
+        }
         .animation(.spring(duration: 0.4), value: hand)
         .animation(.easeOut(duration: 0.15), value: pointer.isActive)
         .animation(.easeOut(duration: 0.2), value: isArranging)
@@ -245,6 +259,7 @@ struct ArcRemoteView: View {
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
             pointer.send = { [weak connectionManager] in connectionManager?.sendPointer($0) }
+            startVolumeButtonHandlerIfNeeded()
             #if DEBUG
             // `-previewLimit <seconds> -previewElapsed <seconds>` stage a timer state for layout work
             let defaults = UserDefaults.standard
@@ -259,15 +274,58 @@ struct ArcRemoteView: View {
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled = false
             pointer.cancel()
+            stopVolumeButtonHandler()
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active { pointer.cancel() }
+            if phase != .active {
+                pointer.cancel()
+                stopVolumeButtonHandler()
+            } else {
+                startVolumeButtonHandlerIfNeeded()
+            }
+        }
+        .onChange(of: volumeButtonsControlSlides) { _, enabled in
+            if enabled {
+                startVolumeButtonHandlerIfNeeded()
+            } else {
+                stopVolumeButtonHandler()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIDevice.proximityStateDidChangeNotification)) { _ in
+            isProximityCovered = volumeButtonsControlSlides && UIDevice.current.proximityState
         }
     }
 
     // MARK: - Controls
 
     private static let arcSpace = "arcRemote"
+
+    private func startVolumeButtonHandlerIfNeeded() {
+        guard volumeButtonsControlSlides, scenePhase == .active, volumeButtonHandler == nil else { return }
+
+        let handler = VolumeButtonHandler()
+        handler.upBlock = {
+            DispatchQueue.main.async {
+                connectionManager.nextSlide()
+            }
+        }
+        handler.downBlock = {
+            DispatchQueue.main.async {
+                connectionManager.previousSlide()
+            }
+        }
+        handler.startHandler(disableSystemVolumeHandler: true)
+        volumeButtonHandler = handler
+        UIDevice.current.isProximityMonitoringEnabled = true
+        isProximityCovered = UIDevice.current.proximityState
+    }
+
+    private func stopVolumeButtonHandler() {
+        volumeButtonHandler?.stopHandler()
+        volumeButtonHandler = nil
+        UIDevice.current.isProximityMonitoringEnabled = false
+        isProximityCovered = false
+    }
 
     private func controls(_ layout: ArcLayout) -> some View {
         ForEach(ArcControl.allCases) { control in

@@ -686,6 +686,7 @@ struct RemoteSettingsView: View {
     @AppStorage(PointerController.sensitivityKey) private var pointerSensitivity = 1.0
     @AppStorage(PointerController.spotlightKey) private var pointerSpotlight = false
     @AppStorage(ArcRemoteView.nextClicksKey) private var nextClicks = false
+    @AppStorage(ArcRemoteView.volumeButtonsKey) private var volumeButtonsControlSlides = false
     @Environment(\.dismiss) var dismiss
 
     var body: some View {
@@ -712,6 +713,13 @@ struct RemoteSettingsView: View {
                     Text("Next Button")
                 } footer: {
                     Text("Sends a left click at the Mac's cursor instead of the right arrow key. Use it for slides or apps that advance on click.")
+                }
+
+                // Hardware volume buttons
+                Section {
+                    Toggle("Use Volume Buttons for Slides", isOn: $volumeButtonsControlSlides)
+                } footer: {
+                    Text("Volume Up advances and Volume Down goes back while the remote is open. System volume changes are suppressed while this is on.")
                 }
 
                 // Pointer

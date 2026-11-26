@@ -14,6 +14,11 @@ settings:
     SWIFT_VERSION: "5.9"
     ENABLE_USER_SCRIPT_SANDBOXING: false
 
+packages:
+  VolumeButtonHandler:
+    url: https://github.com/CipherBitCorp/VolumeButtonHandler
+    revision: 17ebd134c20cf4bed3ad79c91d1bd65a5f3ead9b
+
 targets:
   # ─────────────────────────────────────────────────────────────
   # Mac Menu Bar App
@@ -94,7 +99,7 @@ targets:
         NSLocalNetworkUsageDescription: "Deck needs local network access to find and connect to your Mac."
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dou.clicker-ios
+        PRODUCT_BUNDLE_IDENTIFIER: tech.edrf.deck
         PRODUCT_NAME: Deck
         IPHONEOS_DEPLOYMENT_TARGET: "18.0"
         MARKETING_VERSION: "2.0.0"
@@ -105,6 +110,8 @@ targets:
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE: false
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     dependencies:
+      - package: VolumeButtonHandler
+        product: VolumeButtonHandler
       - target: DeckWatch
         embed: true
       - target: DeckLiveActivity
@@ -128,7 +135,7 @@ targets:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dou.clicker-ios.LiveActivity
+        PRODUCT_BUNDLE_IDENTIFIER: tech.edrf.deck.LiveActivity
         PRODUCT_NAME: DeckLiveActivity
         IPHONEOS_DEPLOYMENT_TARGET: "18.0"
         MARKETING_VERSION: "2.0.0"
@@ -155,7 +162,7 @@ targets:
         CFBundleName: Deck
         CFBundleShortVersionString: "2.0.0"
         WKApplication: true
-        WKCompanionAppBundleIdentifier: com.dou.clicker-ios
+        WKCompanionAppBundleIdentifier: tech.edrf.deck
         WKBackgroundModes:
           - self-care
         NSMotionUsageDescription: "Deck uses motion sensors to detect wrist gestures for hands-free slide control during presentations."
@@ -166,7 +173,7 @@ targets:
       - sdk: CoreMotion.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.dou.clicker-ios.watchkitapp
+        PRODUCT_BUNDLE_IDENTIFIER: tech.edrf.deck.watchkitapp
         PRODUCT_NAME: DeckWatch
         WATCHOS_DEPLOYMENT_TARGET: "10.0"
         MARKETING_VERSION: "2.0.0"
