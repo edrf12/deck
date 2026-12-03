@@ -59,7 +59,7 @@ The first time Deck opens, a short setup guide asks you to allow it under **Syst
 
 [Download Deck on the App Store](https://apps.apple.com/us/app/deck/id6758130180). The Apple Watch app comes with it.
 
-7-day free trial, then $19.99 a year.
+The iPhone and Apple Watch apps are free. There are no in-app purchases or subscriptions.
 
 ### 3. Open both and tap your Mac
 

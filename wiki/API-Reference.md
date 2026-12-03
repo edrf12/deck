@@ -191,39 +191,6 @@ final class PointerController: ObservableObject {
 }
 ```
 
-### Subscription
-
-```swift
-let subscriptionProductID = "com.dou.clicker_ios.subscription.yearly"
-
-@MainActor @Observable
-final class SubscriptionManager {
-    private(set) var status: AppSubscriptionStatus
-    var hasAccess: Bool
-    var trialDaysRemaining: Int?
-
-    func loadProducts() async
-    func purchase(_ product: Product) async throws -> Bool
-    func restorePurchases() async
-    func updateSubscriptionStatus() async
-}
-
-enum AppSubscriptionStatus: Equatable {
-    case notDetermined
-    case trial(daysRemaining: Int)
-    case subscribed(expirationDate: Date)
-    case expired
-}
-
-final class TrialTracker {
-    var trialStartDate: Date?   // Keychain
-    var hasTrialStarted: Bool
-    var isTrialActive: Bool     // Within 7 days of the start date
-    var daysRemaining: Int
-    func startTrial()
-}
-```
-
 ### Live Activity
 
 ```swift
@@ -250,7 +217,6 @@ class LiveActivityManager {
 | View | File | Role |
 |------|------|------|
 | `OnboardingView` | `OnboardingView.swift` | Three first-launch pages |
-| `SubscriptionGateView` | `PresentationRemoteiPhoneApp.swift` | Routes on subscription status |
 | `ConnectionView` | same | Searching, found, connecting, failed, denied |
 | `HelpSheet` | same | Setup steps, common problems, diagnostics |
 | `ArcRemoteView` | `ArcRemoteView.swift` | The remote |
@@ -258,7 +224,6 @@ class LiveActivityManager {
 | `ArcButton`, `PointerButton` | same | Round controls |
 | `RemoteSettingsView` | `PresentationRemoteiPhoneApp.swift` | Settings sheet |
 | `RemoteTipsOverlay` | same | First-connection tips |
-| `PaywallView` | `PaywallView.swift` | `SubscriptionStoreView` wrapper |
 | `ConnectionDebugView` | `DebugView.swift` | Connection diagnostics |
 
 ---
@@ -430,11 +395,10 @@ class ExtendedSessionManager: NSObject, ObservableObject, WKExtendedRuntimeSessi
 | `handedness` | String | `left` or `right` |
 | `arcButtonPositions` | Dictionary | Custom button positions, normalized |
 | `nextButtonClicks` | Bool | Next sends a left click |
+| `volumeButtonsControlSlides` | Bool | Volume Up/Down advances or backs up while the remote is active |
 | `pointerSensitivity` | Double | 0.4 to 2.5, default 1.0 |
 | `pointerSpotlight` | Bool | Spotlight while the pointer is held |
 | `DeckCachedPeerIDData`, `DeckCachedPeerIDName` | Data, String | Persistent `MCPeerID` |
-
-Keychain: `com.dou.clicker-ios.trialStartDate` holds the trial start date.
 
 ### Mac (UserDefaults)
 
@@ -464,10 +428,9 @@ Keychain: `com.dou.clicker-ios.trialStartDate` holds the trial start date.
 | Item | Value |
 |------|-------|
 | Mac bundle ID | `com.dou.clicker-mac` |
-| iPhone bundle ID | `com.dou.clicker-ios` |
-| Watch bundle ID | `com.dou.clicker-ios.watchkitapp` |
-| Live Activity bundle ID | `com.dou.clicker-ios.LiveActivity` |
-| Subscription product ID | `com.dou.clicker_ios.subscription.yearly` |
+| iPhone bundle ID | `tech.edrf.deck` |
+| Watch bundle ID | `tech.edrf.deck.watchkitapp` |
+| Live Activity bundle ID | `tech.edrf.deck.LiveActivity` |
 | Bonjour services | `_clickerremote._tcp`, `_clickerremote._udp` |
 | Team ID | `HD35YQ72U4` (DOU Inc.) |
 | App Store ID | `6758130180` |

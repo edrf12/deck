@@ -136,20 +136,6 @@ Toggle **Invert Crown** in the watch app's settings.
 
 Press and hold the time. A tap only starts or pauses it.
 
-## Subscription
-
-### The paywall appears right away
-
-The 7-day trial starts the first time Deck opens on a device and is stored in the Keychain, so deleting and reinstalling does not restart it.
-
-### I subscribed but still see the paywall
-
-Tap **Restore Purchases** on the paywall and check that the iPhone is signed in to the Apple Account that bought the subscription.
-
-### Cancel or manage
-
-iPhone Settings → your name → Subscriptions → Deck.
-
 ## Mac app
 
 ### Update
@@ -217,15 +203,7 @@ The justfile targets `iPhone 16, OS=18.2`. Change the destination if that simula
 
 `just generate` rewrites the Info.plist files from `project.yml`. Set versions there.
 
-### Resetting the trial
-
-The trial start date is a generic-password Keychain item with the account `com.dou.clicker-ios.trialStartDate`. Deleting the app does not remove it. On a simulator, erase the device:
-
-```bash
-xcrun simctl erase "iPhone 16"
-```
-
-`just screenshot` builds with `SCREENSHOT_MODE`, which skips the trial entirely.
+`just screenshot` builds and launches the iPhone app in the simulator.
 
 ### Notarization fails
 

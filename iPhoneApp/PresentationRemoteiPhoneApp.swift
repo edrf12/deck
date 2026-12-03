@@ -5,14 +5,13 @@ import SwiftUI
 struct DeckApp: App {
     @StateObject private var connectionManager = iPhoneConnectionManager()
     @StateObject private var presentationTimer = PresentationTimer()
-    @State private var subscriptionManager = SubscriptionManager()
     @AppStorage(iPhoneConnectionManager.onboardingCompletedKey) private var hasCompletedOnboarding = false
 
     var body: some Scene {
         WindowGroup {
             Group {
                 if hasCompletedOnboarding {
-                    SubscriptionGateView(connectionManager: connectionManager, timer: presentationTimer)
+                    ContentView(connectionManager: connectionManager, timer: presentationTimer)
                 } else {
                     OnboardingView {
                         withAnimation { hasCompletedOnboarding = true }
@@ -22,95 +21,8 @@ struct DeckApp: App {
                     }
                 }
             }
-            .environment(subscriptionManager)
             .preferredColorScheme(.dark)
         }
-    }
-}
-
-// MARK: - Subscription Gate View
-/// Gates the app behind subscription/trial status
-struct SubscriptionGateView: View {
-    @Environment(SubscriptionManager.self) private var subscriptionManager
-    @Environment(\.scenePhase) private var scenePhase
-    @ObservedObject var connectionManager: iPhoneConnectionManager
-    @ObservedObject var timer: PresentationTimer
-    @State private var showPaywall = false
-
-    var body: some View {
-        Group {
-            switch subscriptionManager.status {
-            case .notDetermined:
-                // Loading state
-                ProgressView()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.black)
-
-            case .trial, .subscribed:
-                // Full access
-                ContentView(connectionManager: connectionManager, timer: timer)
-                    .overlay(alignment: .top) {
-                        if let days = subscriptionManager.trialDaysRemaining {
-                            TrialBannerView(daysRemaining: days) {
-                                showPaywall = true
-                            }
-                        }
-                    }
-
-            case .expired:
-                // Paywall
-                PaywallView()
-            }
-        }
-        .sheet(isPresented: $showPaywall) {
-            PaywallView()
-        }
-        .onChange(of: scenePhase) { _, newPhase in
-            // Refresh subscription status when app becomes active
-            // Catches purchases made outside the app or subscription renewals
-            if newPhase == .active {
-                Task {
-                    await subscriptionManager.updateSubscriptionStatus()
-                }
-                // Restart Mac discovery: recovers a browser that went stale in
-                // the background or was started before the Local Network
-                // permission alert was answered (first launch).
-                connectionManager.handleAppBecameActive()
-            }
-        }
-    }
-}
-
-// MARK: - Trial Banner View
-/// Shows remaining trial days with upgrade prompt
-struct TrialBannerView: View {
-    let daysRemaining: Int
-    let onUpgrade: () -> Void
-
-    var body: some View {
-        HStack {
-            Image(systemName: "clock.fill")
-                .foregroundStyle(.orange)
-
-            Text("Trial: \(daysRemaining) day\(daysRemaining == 1 ? "" : "s") left")
-                .font(.subheadline.weight(.medium))
-
-            Spacer()
-
-            Button("Upgrade") {
-                onUpgrade()
-            }
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(.white)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(.orange, in: Capsule())
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
-        .padding(.horizontal, 16)
-        .padding(.top, 8)
     }
 }
 
@@ -118,6 +30,7 @@ struct TrialBannerView: View {
 struct ContentView: View {
     @ObservedObject var connectionManager: iPhoneConnectionManager
     @ObservedObject var timer: PresentationTimer
+    @Environment(\.scenePhase) private var scenePhase
 
     /// Debug builds can launch straight into the remote without a Mac
     /// (`-previewRemote`), for layout work in the simulator.
@@ -143,6 +56,12 @@ struct ContentView: View {
                 ArcRemoteView(connectionManager: connectionManager, timer: timer)
             } else {
                 ConnectionView(connectionManager: connectionManager)
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                // Restart discovery if its browser went stale while backgrounded.
+                connectionManager.handleAppBecameActive()
             }
         }
     }

@@ -144,4 +144,4 @@ With **Show Debug Menu** on, a Debug submenu adds Test Previous, Test Next, Show
 
 ## Subscription
 
-The iPhone app starts a 7-day free trial on first launch and shows the days left in a banner. After the trial, Deck Pro is $19.99 a year through the App Store. **Restore Purchases** is on the paywall. Manage or cancel under Settings → your name → Subscriptions on the iPhone. The Mac app is free.
+The iPhone, Apple Watch, and Mac apps are free. There are no in-app purchases or subscriptions.

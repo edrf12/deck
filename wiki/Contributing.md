@@ -84,7 +84,7 @@ refactor: extract arc geometry into ArcLayout
 ### Swift
 
 - SwiftUI for all UI
-- `ObservableObject` with `@Published` for long-lived managers; `@Observable` is used for `SubscriptionManager`
+- `ObservableObject` with `@Published` for long-lived managers
 - Delegate callbacks from MultipeerConnectivity and WatchConnectivity arrive off the main thread; hop to the main queue before touching published state
 - Follow Apple's [Swift API Design Guidelines](https://swift.org/documentation/api-design-guidelines/)
 - Comment the reason, not the mechanics. The connection managers are a good model: each workaround says which failure it prevents.

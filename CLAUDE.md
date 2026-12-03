@@ -124,16 +124,16 @@ brew trust douinc/tap
 
 ### iPhone App Specifics
 - App name: `Deck` (distributed via App Store)
-- Bundle ID: `com.dou.clicker-ios`
+- Bundle ID: `tech.edrf.deck`
 - Vertical button layout: Previous (chevron up) at top, Next (chevron down) at bottom
 - Liquid glass aesthetic using `.ultraThinMaterial` for frosted glass effect
 - Dark mode only (`.preferredColorScheme(.dark)`) for stage visibility
 - Timer uses `UIImpactFeedbackGenerator` for haptic feedback
-- In-App Purchase capability for subscription/trial
+- No in-app purchases or subscription gate
 
 ### Apple Watch App Specifics
 - App name: `DeckWatch` (embedded in iOS app, distributed via App Store)
-- Bundle ID: `com.dou.clicker-ios.watchkitapp`
+- Bundle ID: `tech.edrf.deck.watchkitapp`
 - Double-tap gesture via `handGestureShortcut(.primaryAction)` on watchOS 11+ (Apple Watch Series 9+ / Ultra 2) for next slide
 - Note: Double-tap requires active display (wrist raised); does not work in always-on / luminance-reduced state
 - Wrist flick mode uses CoreMotion gyroscope (`rotationRate.x`) to detect forward/backward wrist flicks for next/previous slide

@@ -78,12 +78,7 @@ targets:
       - path: iPhoneApp
         excludes:
           - "*.plist"
-          - "*.storekit"
-      - path: iPhoneApp/Deck.storekit
-        buildPhase: none
       - path: Shared
-    capabilities:
-      In-App Purchase: {}
     info:
       path: iPhoneApp/Info.plist
       properties:
@@ -203,7 +198,6 @@ schemes:
     run:
       config: Debug
       executable: DeckiOS
-      storeKitConfiguration: iPhoneApp/Deck.storekit
     archive:
       config: Release
 

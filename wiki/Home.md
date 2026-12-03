@@ -9,7 +9,7 @@ Deck turns an iPhone and Apple Watch into a presentation remote for a Mac. This 
 | Page | What it covers |
 |------|----------------|
 | [[User-Guide]] | Every control on iPhone, Apple Watch and Mac |
-| [[Troubleshooting]] | Connection, slide control, watch, subscription and build problems |
+| [[Troubleshooting]] | Connection, slide control, watch and build problems |
 | [[Getting-Started]] | Set up a development environment |
 | [[Architecture]] | How the apps find each other and what travels between them |
 | [[API-Reference]] | Wire protocol, key classes, stored settings, identifiers |
@@ -50,7 +50,6 @@ graph LR
 | Watch ↔ iPhone | WatchConnectivity |
 | Mac input | Core Graphics `CGEvent` |
 | Motion | CoreMotion (iPhone pointer, watch wrist flick) |
-| Purchases | StoreKit 2 |
 | Lock Screen timer | ActivityKit + WidgetKit |
 | Build | XcodeGen + xcodebuild, driven by `just` |
 
@@ -81,7 +80,7 @@ deck/
 | Deck for Mac | Homebrew cask | `brew tap douinc/tap && brew install --cask deck` |
 | Deck for Mac | Signed and notarized DMG | [GitHub Releases](https://github.com/douinc/deck/releases/latest) |
 
-The iPhone app has a 7-day free trial, then costs $19.99 a year. The Mac app is free.
+The iPhone, Apple Watch, and Mac apps are free. There are no in-app purchases or subscriptions.
 
 ## Links
 

@@ -17,7 +17,6 @@ flowchart TB
         PC[PointerController<br/>CoreMotion]
         Timer[PresentationTimer]
         ICM[iPhoneConnectionManager]
-        Sub[SubscriptionManager]
         LA[LiveActivityManager]
     end
 
@@ -145,10 +144,7 @@ A Mac build that predates the pointer fails to decode these as a `RemoteCommand`
 ```mermaid
 graph TD
     App[DeckApp] -->|First launch| Onboarding[OnboardingView]
-    App --> Gate[SubscriptionGateView]
-    Gate -->|notDetermined| Progress[ProgressView]
-    Gate -->|trial / subscribed| Content[ContentView]
-    Gate -->|expired| Paywall[PaywallView]
+    App --> Content[ContentView]
 
     Content -->|Not connected| Connection[ConnectionView]
     Content -->|Connected| Remote[ArcRemoteView]
@@ -197,29 +193,12 @@ Every state change is pushed to `LiveActivityManager`, which updates the `DeckLi
 - Rates are smoothed, passed through a small deadzone to hide tremor, and scaled by `1800 × sensitivity` points per radian.
 - With Spotlight on, `spot:1` is re-sent twice a second as a heartbeat.
 
-### Subscription
-
-```mermaid
-stateDiagram-v2
-    [*] --> notDetermined: Launch
-    notDetermined --> subscribed: Active entitlement
-    notDetermined --> trial: First launch, or within 7 days
-    notDetermined --> expired: Trial over
-    trial --> subscribed: Purchase
-    trial --> expired: Day 8
-    expired --> subscribed: Purchase or restore
-    subscribed --> expired: Subscription ends
-```
-
-`SubscriptionManager` (StoreKit 2, `@Observable`) checks the product's subscription status, falls back to `Transaction.currentEntitlements`, then falls back to `TrialTracker`. The trial start date is stored in the Keychain so it survives reinstalling. `PaywallView` wraps Apple's `SubscriptionStoreView`.
-
 ### State management
 
 | State | Type | Scope |
 |-------|------|-------|
 | Connection | `iPhoneConnectionManager` (`ObservableObject`) | App |
 | Timer | `PresentationTimer` (`ObservableObject`) | App |
-| Subscription | `SubscriptionManager` (`@Observable`) | Environment |
 | Pointer | `PointerController` (`ObservableObject`) | `ArcRemoteView` |
 | Preferences | `@AppStorage` | Per view |
 
@@ -282,4 +261,4 @@ The watch timer is local to the watch and independent of the iPhone's timer.
 
 ## Threading
 
-MultipeerConnectivity and WatchConnectivity deliver delegate callbacks on background queues. The connection managers hop to the main queue before touching `@Published` state. `SubscriptionManager` is `@MainActor`. `GestureManager` processes motion on its own serial queue and publishes on the main queue.
+MultipeerConnectivity and WatchConnectivity deliver delegate callbacks on background queues. The connection managers hop to the main queue before touching `@Published` state. `GestureManager` processes motion on its own serial queue and publishes on the main queue.

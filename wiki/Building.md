@@ -23,7 +23,7 @@ just generate
 | `just deploy` | Install iPhone + Watch apps on the device |
 | `just uninstall-ios` | Remove the app and its data from the device |
 | `just clean-install-ios` | Uninstall, clean, build, install |
-| `just screenshot` | Simulator build with `SCREENSHOT_MODE` (no trial banner) |
+| `just screenshot` | Build and run the iPhone app in the simulator |
 | `just regen-icons` | Regenerate app icons and logos from `deck-logo.png` (needs ImageMagick) |
 | `just clean` | Clean build products, unmount the DMG volume, remove `/Applications/Deck.app` (uses sudo) |
 | `just list-devices` | List connected devices |
@@ -143,7 +143,7 @@ The landing page, the App Store panels and the film share one look: Archivo set 
 |-------|--------|--------|
 | Landing page | `index.html` | [deck.dou.so](https://deck.dou.so) |
 | Support page | `support/index.html` | [deck.dou.so/support](https://deck.dou.so/support) |
-| Privacy and terms | `PRIVACY_POLICY.html`, `TERMS_OF_SERVICE.html` | Linked from the site and the paywall |
+| Privacy and terms | `PRIVACY_POLICY.html`, `TERMS_OF_SERVICE.html` | Linked from the site |
 | Web captures and font | `public/web/` | Used by the site |
 | App Store panels | `marketing/appstore/index.html`, `style.css`, `rings.js`, `captures/` | `marketing/appstore/out/iphone-6.9`, `-6.5`, `-6.3`, `overview.png` |
 | README images | `marketing/appstore/out/iphone-6.9/*.png` | `public/readme/*.webp` |

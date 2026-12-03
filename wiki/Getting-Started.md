@@ -57,10 +57,8 @@ The pointer needs real motion sensors, so test it on a device. To work on the re
 | `-previewElapsed <seconds>` | Stage elapsed time |
 
 ```bash
-xcrun simctl launch booted com.dou.clicker-ios -previewRemote -previewLimit 1200 -previewElapsed 462
+xcrun simctl launch booted tech.edrf.deck -previewRemote -previewLimit 1200 -previewElapsed 462
 ```
-
-`just screenshot` builds with the `SCREENSHOT_MODE` compilation condition, which forces a subscribed state so the trial banner is hidden.
 
 ### Physical device
 
@@ -94,12 +92,6 @@ Find your Team ID:
 ```bash
 security find-identity -v -p codesigning
 ```
-
-## Testing purchases
-
-The `DeckiOS` scheme points at `iPhoneApp/Deck.storekit` as its StoreKit configuration. That file is git-ignored, so create your own in Xcode with a yearly auto-renewable subscription whose product ID is `com.dou.clicker_ios.subscription.yearly`.
-
-The trial start date lives in the Keychain and survives deleting the app. See [[Troubleshooting]] for resetting it.
 
 ## Next steps
 

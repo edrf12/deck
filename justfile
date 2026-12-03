@@ -147,11 +147,10 @@ uninstall-ios:
 clean-install-ios: uninstall-ios clean build-ios install-ios
     @echo "✅ Fresh installation complete"
 
-# Build and run iOS app in screenshot mode (no trial banner)
+# Build and run iOS app in screenshot mode
 screenshot:
     xcodebuild -scheme DeckiOS \
         -destination 'platform=iOS Simulator,name=iPhone 16,OS=18.2' \
-        SWIFT_ACTIVE_COMPILATION_CONDITIONS='DEBUG SCREENSHOT_MODE' \
         build
     xcrun simctl boot "iPhone 16" 2>/dev/null || true
     xcrun simctl install booted "{{ ios_sim_app }}"
